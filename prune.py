@@ -190,8 +190,8 @@ def main():
     directory = Path(config["settings"]["directory"]) 
     index = fs_index(directory)
 
-    #Dictionarify the index (default to not prune: False)
-    index_dict = {str(folder): False for folder in index}
+    #Dictionarify the index (To not prune: False) -- default set to prune -- see index.json
+    index_dict = {str(folder): True for folder in index}
 
     #If user wants to reset user preferences (-r | --reset)
     if args.reset is True:

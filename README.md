@@ -4,7 +4,7 @@
 
 The auto-pruner uses a config file called `config.toml` to hold settings. This allows the defaults to be set once instead of at every launch. These defaults include the threshold beyond which files should be deleted (i.e. older than in days) and the directory to prune.
 
-The script will automatically index the directory on every run to ensure the most up-to-date structure is in use. The script defaults to False for each directory, meaning it won't delete them unless that value is adjusted to True. This can be done in the `index.json` file.
+The script will automatically index the directory on every run to ensure the most up-to-date structure is in use. The script defaults to True for each directory, meaning it will delete them unless that value is adjusted to False. This can be done in the `index.json` file.
 
 To expedite installation on a Windows system, run the `setup.ps1` script an Administrator:
 
