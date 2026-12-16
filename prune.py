@@ -70,7 +70,7 @@ def configure():
 
         #Apply the configurations
         for path in pruned_paths:
-            loaded_index[path] = True
+            loaded_index[path] = False
 
         with open("index.json", "w", encoding="utf-8") as f:
             json.dump(loaded_index, f, indent=4)
