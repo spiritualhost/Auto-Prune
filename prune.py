@@ -190,7 +190,7 @@ def main():
     directory = Path(config["settings"]["directory"]) 
     index = fs_index(directory)
 
-    #Dictionarify the index (To not prune: False) -- default set to prune -- see index.json
+    #Dictionarify the index (To not prune: False) -- default set to prune (True) -- see index.json
     index_dict = {str(folder): True for folder in index}
 
     #If user wants to reset user preferences (-r | --reset)
@@ -212,8 +212,8 @@ def main():
             #If there is a matching key in both dictionaries
             #And the previous dictionary was already set to True
             #Change the new key's value to True before dumping to file (maintains preferences)
-            if value is True and key in index_dict:
-                index_dict[key] = True 
+            if key in index_dict:
+                index_dict[key] = value 
 
     #Dump dictionarified index into json file
     logging.info("Writing dictionarified index to json file.")
