@@ -9,7 +9,11 @@ The script will automatically index the directory on every run to ensure the mos
 To expedite installation on a Windows system, run the `setup.ps1` script an Administrator:
 
 ```powershell
+git clone https://github.com/spiritualhost/Auto-Prune.git
+cd .\Auto-Prune\
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+#Get the latest release without needing to compile with pyinstaller
+.\getlatest.ps1
 .\setup.ps1
 ```
 
@@ -51,6 +55,17 @@ Compile the script into an executable with pyinstaller from within the .venv:
 
 ```powershell
 pyinstaller --onefile --uac-admin --icon=assets\bonsai.ico prune.py
+```
+
+## Update
+
+To update the script to use the latest possible release from GitHub:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\remove.ps1
+.\getlatest.ps1
+.\setup.ps1
 ```
 
 ## Removal
