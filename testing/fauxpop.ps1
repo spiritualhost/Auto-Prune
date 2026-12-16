@@ -2,12 +2,8 @@
 $ErrorActionPreference = "Stop"
 
 #Install dependencies
-if (! (Get-Module -ListAvailable -Name PsToml)) {
-    #Silently install the NuGet provider if missing (prevents the NuGet prompt)
-    Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force -Confirm:$false | Out-Null
-
-    #Silently install the module (bypasses the untrusted repository prompt)
-    Install-Module -Name PSToml -Scope CurrentUser -Force -Confirm:$false -AllowClobber
+if (! (Get-Module -ListAvailable -Name PSToml)) {
+    Install-PSResource -Name PSToml -Scope CurrentUser -TrustRepository -Quiet
 }
 
 #Random file generation
